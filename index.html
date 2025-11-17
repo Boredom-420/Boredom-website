@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boredom & Ghost</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Personal homepage for Boredom & Ghost services." />
+  <style>
+    :root {
+      --bg-main: #020617;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.25);
+      --accent-ghost: #22c55e;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.45);
+      --radius-lg: 1.5rem;
+      --shadow-soft: 0 22px 60px rgba(15, 23, 42, 0.8);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(99, 102, 241, 0.16), transparent 60%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.98));
+      border-radius: 2rem;
+      padding: 1.75rem 1.5rem 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shell::before,
+    .shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(22px);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .shell::before {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 65%);
+      top: -90px;
+      right: -40px;
+    }
+
+    .shell::after {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.3), transparent 65%);
+      bottom: -80px;
+      left: -40px;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 1.1rem;
+      background:
+        conic-gradient(from 200deg,
+          #22c55e,
+          #6366f1,
+          #0ea5e9,
+          #22c55e);
+      padding: 2px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.8);
+    }
+
+    .brand-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    .brand-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text-main {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+    }
+
+    .brand-text-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: #cbd5f5;
+      transition: var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      border-color: var(--border-subtle);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--accent), var(--accent-ghost));
+      color: #020617;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 13px 28px rgba(79, 70, 229, 0.7);
+      text-decoration: none;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero {
+      padding: 0.75rem 0.5rem 1.25rem;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-label-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-ghost);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.3vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span.accent {
+      background: linear-gradient(135deg, #a5b4fc, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-ghost));
+      color: #020617;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-block span.value {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(15, 23, 42, 0.96));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      white-space: nowrap;
+    }
+
+    .plane-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      margin-top: 0.6rem;
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+    }
+
+    .contact-item {
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .contact-value a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .help-section {
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+      background: radial-gradient(circle at right, rgba(34, 197, 94, 0.2), rgba(15, 23, 42, 0.98));
+      border-radius: 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 1.3rem 1.1rem;
+    }
+
+    .help-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .help-btn {
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.8rem;
+      border: none;
+      cursor: pointer;
+      background: #bbf7d0;
+      color: #052e16;
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 1.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      
+      <!-- NAV -->
+      <header class="nav">
+        <div class="brand">
+          <div class="brand-logo">
+            <div class="brand-logo-inner">
+              <img
+                src="https://i.ibb.co/Y7fvKXC9/image.png"
+                alt="Boredom avatar"
+                class="brand-avatar"
+              />
+            </div>
+          </div>
+          <div>
+            <div class="brand-text-main">Boredom &amp; Ghost</div>
+            <div class="brand-text-sub">Hangar hub • Ghost access</div>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#ghost" class="nav-link">Contact</a>
+          <a href="#contact" class="nav-link">Links</a>
+          <a
+            class="nav-cta"
+            href="https://discord.gg/SbMPq3pZcv"
+            target="_blank"
+          >
+            ⚡ Ghost Discord
+          </a>
+        </nav>
+      </header>
+
+      <!-- MAIN -->
+      <main class="main">
+
+        <!-- HERO -->
+        <section class="hero" id="about">
+          <div class="hero-label">
+            <span class="hero-label-dot"></span>
+            <span>Cleared for takeoff</span>
+          </div>
+
+          <h1 class="hero-title">
+            Welcome to the hangar of
+            <span class="accent">Boredom &amp; Ghost.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Personal hub for an aviation enjoyer who lives in the
+            <strong>game client &amp; code editor</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://discord.gg/SbMPq3pZcv"
+              target="_blank"
+              class="btn-primary"
+            >
+              Join Ghost Discord 🛩️
+            </a>
+            <a href="#contact" class="btn-ghost">View all links ↗</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-block">
+              <span class="value">Aviation fan</span>
+              War Thunder & jets.
+            </div>
+            <div class="hero-meta-block">
+              <span class="value">Ghost focused</span>
+              Main hub for everything.
+            </div>
+            <div class="hero-meta-block">
+              <span class="value">Central links</span>
+              Everything in one place.
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="right">
+
+          <!-- About -->
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">About me</h2>
+              <span class="card-tag">Profile</span>
+            </div>
+            <div class="card-body">
+              <p>I’m Boredom — into coding, tools, aviation, and Ghost-related stuff.</p>
+            </div>
+          </article>
+
+          <!-- Favorite Plane -->
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Current favorite plane</h2>
+              <span class="card-tag">F/A-18 Super Hornet</span>
+            </div>
+            <div class="card-body">
+              <p>F/A-18E/F Super Hornet — carrier-based multirole fighter.</p>
+              <img
+                class="plane-img"
+                src="https://upload.wikimedia.org/wikipedia/commons/5/55/F-A-18E_Super_Hornet_-_140622-N-IP531-129.jpg"
+                alt="Super Hornet"
+              />
+              <p style="margin-top:0.6rem;">
+                <strong>Cool fact:</strong> It replaced the F-14 Tomcat and entered service around 1999.
+              </p>
+            </div>
+          </article>
+
+          <!-- CONTACT -->
+          <article class="card" id="contact">
+            <div class="card-header">
+              <h2 class="card-title">Contact & Links</h2>
+              <span class="card-tag">Links</span>
+            </div>
+            <div class="card-body">
+
+              <div class="contact-list">
+
+                <div class="contact-item">
+                  <div class="contact-label">guns.lol</div>
+                  <div class="contact-value">
+                    <a href="https://guns.lol/boredom420" target="_blank">
+                      guns.lol/boredom420
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-label">Discord</div>
+                  <div class="contact-value">@boredom420</div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-label">Steam</div>
+                  <div class="contact-value">
+                    <a href="https://steamcommunity.com/profiles/76561199438371590/" target="_blank">
+                      Steam Profile
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-label">GitHub</div>
+                  <div class="contact-value">
+                    <a href="https://github.com/Boredom-420" target="_blank">
+                      github.com/Boredom-420
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-label">Extra</div>
+                  <div class="contact-value">
+                    <a href="https://only-fans.me/boredom420" target="_blank">
+                      only-fans.me/boredom420
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </article>
+
+        </section>
+      </main>
+
+      <!-- HELP PANEL -->
+      <section class="help-section">
+        <div class="help-inner">
+          <div>
+            <h2 class="help-title">Need help with your game?</h2>
+            <p class="help-body">You can access the main panel here:</p>
+          </div>
+
+          <a
+            href="https://ghostsrvc.mysellauth.com/"
+            class="help-btn"
+            target="_blank"
+          >
+            Open main panel 🛬
+          </a>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <span>© <span id="year"></span> Boredom & Ghost. All rights reserved.</span>
+        <span>Simple static page.</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
